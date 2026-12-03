@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Panel privado de gastos del Sistema SGG.">
-    <title>Sistema SGG | Mis gastos</title>
+    <meta name="description" content="Panel privado de ingresos y egresos del Sistema SGG.">
+    <title>Sistema SGG | Mis movimientos</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/tema.js"></script>
@@ -23,20 +23,37 @@
         <section class="login-container panel" aria-labelledby="titulo">
             <div class="cabecera">
                 <div>
-                    <h2 id="titulo">Mis gastos</h2>
+                    <h2 id="titulo">¡Hola!</h2>
                     <p id="saludo" class="saludo"></p>
                 </div>
                 <button type="button" id="salir" class="btn-sec">Cerrar sesión</button>
             </div>
 
-            <div class="resumen">
-                <p class="resumen-et">Total gastado</p>
-                <p id="total" class="total" aria-live="polite">$ 0,00</p>
-                <p id="cantidad" class="saludo"></p>
+            <div class="resumen3" role="group" aria-label="Resumen de movimientos">
+                <div class="tarjeta">
+                    <p class="resumen-et">Ingresos</p>
+                    <p id="ingresos" class="cifra pos">$ 0,00</p>
+                </div>
+                <div class="tarjeta">
+                    <p class="resumen-et">Total gastado</p>
+                    <p id="total" class="cifra neg" aria-live="polite">$ 0,00</p>
+                </div>
+                <div class="tarjeta">
+                    <p class="resumen-et">Balance neto</p>
+                    <p id="balance" class="cifra" aria-live="polite">$ 0,00</p>
+                </div>
             </div>
+            <p id="cantidad" class="saludo cant"></p>
 
-            <h3 id="form-titulo">Cargar un gasto</h3>
+            <h3 id="form-titulo">Registrar movimiento</h3>
             <form id="gastoForm" novalidate>
+                <fieldset class="tipo">
+                    <legend>Tipo de movimiento</legend>
+                    <div class="segmento">
+                        <label><input type="radio" name="tipo" value="egreso" checked> Egreso (-)</label>
+                        <label><input type="radio" name="tipo" value="ingreso"> Ingreso (+)</label>
+                    </div>
+                </fieldset>
                 <div class="grid-2">
                     <div class="campo">
                         <label for="monto">Monto (ARS):</label>
@@ -50,7 +67,7 @@
                     </div>
                     <div class="campo">
                         <label for="categoria">Categoría:</label>
-                        <select id="categoria"><option value="">Elegí una categoría</option><option value="Alimentación">Alimentación</option><option value="Transporte">Transporte</option><option value="Servicios">Servicios</option><option value="Ocio">Ocio</option></select>
+                        <select id="categoria"></select>
                         <p class="error" id="err-categoria"></p>
                     </div>
                     <div class="campo">
@@ -60,19 +77,30 @@
                     </div>
                 </div>
                 <div class="acciones-form">
-                    <button type="submit" id="guardar" class="btn">Guardar gasto</button>
+                    <button type="submit" id="guardar" class="btn">Guardar movimiento</button>
                     <button type="button" id="cancelar" class="btn-sec" hidden>Cancelar edición</button>
                 </div>
             </form>
 
             <p id="message" role="status" aria-live="polite"></p>
 
-            <h3>Historial</h3>
-            <div class="tabla-wrap" tabindex="0" role="region" aria-label="Historial de gastos">
+            <div class="cab-lista">
+                <h3>Historial de movimientos</h3>
+                <div class="filtro">
+                    <label for="filtro">Mostrar:</label>
+                    <select id="filtro">
+                        <option value="todos">Todos</option>
+                        <option value="ingreso">Solo ingresos</option>
+                        <option value="egreso">Solo egresos</option>
+                    </select>
+                </div>
+            </div>
+            <div class="tabla-wrap" tabindex="0" role="region" aria-label="Historial de movimientos">
                 <table class="tabla">
                     <thead>
                         <tr>
                             <th scope="col">Fecha</th>
+                            <th scope="col">Tipo</th>
                             <th scope="col">Categoría</th>
                             <th scope="col">Descripción</th>
                             <th scope="col" class="num">Monto</th>
@@ -82,12 +110,12 @@
                     <tbody id="lista"></tbody>
                 </table>
             </div>
-            <p id="vacio" class="saludo">Todavía no cargaste ningún gasto.</p>
+            <p id="vacio" class="saludo">No hay movimientos para mostrar.</p>
         </section>
     </main>
 
     <dialog id="confirmar" aria-labelledby="conf-titulo">
-        <h2 id="conf-titulo">¿Eliminar este gasto?</h2>
+        <h2 id="conf-titulo">¿Eliminar este movimiento?</h2>
         <p id="conf-detalle"></p>
         <div class="acciones-form">
             <button type="button" id="conf-no" class="btn-sec">Cancelar</button>
