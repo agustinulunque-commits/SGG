@@ -169,3 +169,37 @@ form .btn { width: 100%; padding: 12px; }
 @media (prefers-reduced-motion: reduce) {
     body { transition: none; }
 }
+
+/* ---------- Dashboard de gastos ---------- */
+.login-container.panel { width: 860px; }
+.cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.cabecera h2 { margin: 0 0 4px; }
+.saludo { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.resumen { background-color: var(--field); border: 1px solid var(--glass-border); border-radius: 12px; padding: 16px 20px; margin-bottom: 28px; }
+.resumen-et { margin: 0; font-weight: 600; }
+.total { margin: 4px 0; font-size: 2rem; font-weight: 700; }
+h3 { margin: 0 0 14px; font-size: 1.1rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+select {
+    width: 100%; box-sizing: border-box; margin: 0; padding: 12px; color: var(--text);
+    background-color: var(--field); border: 2px solid var(--field-border); border-radius: 8px; font-size: 1rem;
+}
+select[aria-invalid="true"] { border-color: var(--error); }
+.acciones-form { display: flex; gap: 12px; flex-wrap: wrap; }
+.acciones-form .btn { width: auto; min-width: 180px; }
+.btn-sec { background: transparent; color: var(--text); border: 2px solid var(--field-border); }
+.btn-peligro { background-color: var(--error); color: #000; font-weight: 700; }
+.dark .btn-peligro { color: #000; }
+:root:not(.dark) .btn-peligro { background-color: #b00020; color: #fff; }
+.tabla-wrap { overflow-x: auto; margin-bottom: 8px; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.tabla th, .tabla td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--glass-border); }
+.tabla .num { text-align: right; white-space: nowrap; }
+.acciones { white-space: nowrap; }
+.btn-mini { padding: 6px 10px; font-size: 0.9rem; margin-right: 6px; }
+dialog { max-width: 420px; width: calc(100% - 2rem); border: 1px solid var(--glass-border); border-radius: 16px; padding: 24px; background-color: var(--background); color: var(--text); }
+dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+dialog h2 { margin: 0 0 12px; font-size: 1.3rem; }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } .login-container.panel { padding: 28px 20px; } }
+
+.panel #message { margin: 15px 0 24px; min-height: 1.5em; }
