@@ -17,6 +17,7 @@
     fallos = 0;
     localStorage.setItem('usuarioActivo', u.email);
     SGG.estado('Ha iniciado sesión con éxito. Bienvenido/a, ' + u.nombre + '.', true);
+    setTimeout(function () { location.href = 'dashboard.html'; }, 1200);
   });
   function bloquear() {
     var seg = 30; btn.disabled = true;
