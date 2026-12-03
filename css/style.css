@@ -170,15 +170,26 @@ form .btn { width: 100%; padding: 12px; }
     body { transition: none; }
 }
 
-/* ---------- Dashboard de gastos ---------- */
-.login-container.panel { width: 860px; }
+/* ---------- Dashboard de movimientos ---------- */
+.login-container.panel { width: 900px; }
 .cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .cabecera h2 { margin: 0 0 4px; }
 .saludo { margin: 0; color: var(--muted); font-size: 0.95rem; }
-.resumen { background-color: var(--field); border: 1px solid var(--glass-border); border-radius: 12px; padding: 16px 20px; margin-bottom: 28px; }
-.resumen-et { margin: 0; font-weight: 600; }
-.total { margin: 4px 0; font-size: 2rem; font-weight: 700; }
+.cant { margin: 10px 0 28px; }
+.resumen3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.tarjeta { background-color: var(--field); border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px 18px; min-width: 0; }
+.resumen-et { margin: 0; font-weight: 600; font-size: 0.9rem; }
+.cifra { margin: 6px 0 0; font-size: 1.45rem; font-weight: 700; overflow-wrap: anywhere; }
+.pos { color: var(--ok); }
+.neg { color: var(--error); }
 h3 { margin: 0 0 14px; font-size: 1.1rem; }
+fieldset.tipo { border: 0; padding: 0; margin: 0 0 18px; }
+fieldset.tipo legend { font-weight: 600; padding: 0; margin-bottom: 8px; }
+.segmento { display: flex; gap: 12px; flex-wrap: wrap; }
+.segmento label { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 16px; font-weight: 500;
+    border: 2px solid var(--field-border); border-radius: 8px; cursor: pointer; }
+.segmento input { width: auto; margin: 0; }
+.segmento label:has(input:checked) { border-color: var(--text); background-color: var(--field); font-weight: 700; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
 select {
     width: 100%; box-sizing: border-box; margin: 0; padding: 12px; color: var(--text);
@@ -186,20 +197,27 @@ select {
 }
 select[aria-invalid="true"] { border-color: var(--error); }
 .acciones-form { display: flex; gap: 12px; flex-wrap: wrap; }
-.acciones-form .btn { width: auto; min-width: 180px; }
+.acciones-form .btn { width: auto; min-width: 200px; }
 .btn-sec { background: transparent; color: var(--text); border: 2px solid var(--field-border); }
-.btn-peligro { background-color: var(--error); color: #000; font-weight: 700; }
-.dark .btn-peligro { color: #000; }
-:root:not(.dark) .btn-peligro { background-color: #b00020; color: #fff; }
+.btn-peligro { background-color: #b00020; color: #fff; font-weight: 700; }
+.dark .btn-peligro { background-color: var(--error); color: #000; }
+.cab-lista { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.cab-lista h3 { margin: 0; }
+.filtro { display: flex; align-items: center; gap: 8px; }
+.filtro label { margin: 0; }
+.filtro select { width: auto; padding: 8px 10px; }
 .tabla-wrap { overflow-x: auto; margin-bottom: 8px; }
 .tabla { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .tabla th, .tabla td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--glass-border); }
-.tabla .num { text-align: right; white-space: nowrap; }
+.tabla .num { text-align: right; white-space: nowrap; font-weight: 600; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; border: 1px solid currentColor; }
+.badge.ingreso { color: var(--ok); }
+.badge.egreso { color: var(--error); }
 .acciones { white-space: nowrap; }
 .btn-mini { padding: 6px 10px; font-size: 0.9rem; margin-right: 6px; }
+.panel #message { margin: 15px 0 24px; min-height: 1.5em; }
 dialog { max-width: 420px; width: calc(100% - 2rem); border: 1px solid var(--glass-border); border-radius: 16px; padding: 24px; background-color: var(--background); color: var(--text); }
 dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
 dialog h2 { margin: 0 0 12px; font-size: 1.3rem; }
-@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } .login-container.panel { padding: 28px 20px; } }
-
-.panel #message { margin: 15px 0 24px; min-height: 1.5em; }
+@media (max-width: 700px) { .resumen3 { grid-template-columns: 1fr; } .grid-2 { grid-template-columns: 1fr; }
+    .login-container.panel { padding: 28px 20px; } }
