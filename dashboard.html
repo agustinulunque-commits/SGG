@@ -75,6 +75,10 @@
                         <input type="text" id="descripcion" maxlength="80" autocomplete="off">
                         <p class="error" id="err-descripcion"></p>
                     </div>
+                    <div class="campo campo-ancho">
+                        <label for="comprobante">Comprobante (opcional, imagen de hasta 5 MB):</label>
+                        <input type="file" id="comprobante" accept="image/*">
+                    </div>
                 </div>
                 <div class="acciones-form">
                     <button type="submit" id="guardar" class="btn">Guardar movimiento</button>
@@ -104,6 +108,7 @@
                             <th scope="col">Categoría</th>
                             <th scope="col">Descripción</th>
                             <th scope="col" class="num">Monto</th>
+                            <th scope="col">Comprobante</th>
                             <th scope="col">Acciones</th>
                         </tr>
                     </thead>
@@ -111,6 +116,27 @@
                 </table>
             </div>
             <p id="vacio" class="saludo">No hay movimientos para mostrar.</p>
+
+            <h3 class="sec">Reportes</h3>
+            <div class="graficos">
+                <figure class="grafico">
+                    <figcaption>Egresos por categoría</figcaption>
+                    <canvas id="dona" role="img" aria-label="Gráfico de dona: distribución de egresos por categoría"></canvas>
+                    <p id="dona-vacio" class="saludo">Todavía no hay egresos para graficar.</p>
+                </figure>
+                <figure class="grafico">
+                    <figcaption>Ingresos vs. egresos</figcaption>
+                    <canvas id="barras" role="img" aria-label="Gráfico de barras: ingresos contra egresos"></canvas>
+                    <p id="barras-vacio" class="saludo">Todavía no hay movimientos para graficar.</p>
+                </figure>
+            </div>
+
+            <h3 class="sec">Respaldo en la nube</h3>
+            <p id="nube-estado" class="saludo" role="status" aria-live="polite"></p>
+            <div class="acciones-form nube">
+                <button type="button" id="respaldar" class="btn-sec">Respaldar ahora</button>
+                <button type="button" id="restaurar" class="btn-sec">Restaurar desde la nube</button>
+            </div>
         </section>
     </main>
 
@@ -123,7 +149,12 @@
         </div>
     </dialog>
 
+    <script src="vendor/sql-wasm.js"></script>
+    <script src="vendor/chart.umd.js"></script>
+    <script src="js/config.js"></script>
     <script src="js/storage.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/cloud.js"></script>
     <script src="js/tema-ui.js"></script>
     <script src="js/gastos.js"></script>
 </body>
