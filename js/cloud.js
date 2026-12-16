@@ -13,7 +13,10 @@ window.SGG = window.SGG || {};
     finally { clearTimeout(t); }
   }
   function cab(extra, token) {
-    var h = { apikey: cfg().supabaseKey, Authorization: 'Bearer ' + (token || cfg().supabaseKey) };
+    /* Las claves nuevas de Supabase (sb_publishable_...) no son JWT: solo van en "apikey". */
+    var h = { apikey: cfg().supabaseKey };
+    if (token) h.Authorization = 'Bearer ' + token;
+    else if (/^eyJ/.test(cfg().supabaseKey)) h.Authorization = 'Bearer ' + cfg().supabaseKey;
     for (var k in extra) h[k] = extra[k];
     return h;
   }
