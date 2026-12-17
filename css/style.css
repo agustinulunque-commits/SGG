@@ -226,3 +226,18 @@ dialog h2 { margin: 0 0 12px; font-size: 1.3rem; }
 :root { color-scheme: light; }
 .dark { color-scheme: dark; }
 select option { background-color: var(--background); color: var(--text); }
+
+/* ---------- Comprobantes, reportes y respaldo ---------- */
+.campo-ancho { grid-column: 1 / -1; }
+input[type="file"] { width: 100%; box-sizing: border-box; padding: 10px; color: var(--text); background-color: var(--field);
+    border: 2px solid var(--field-border); border-radius: 8px; font-size: 0.95rem; }
+.tabla a { color: var(--link); font-weight: 600; }
+h3.sec { margin-top: 32px; }
+.graficos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.grafico { margin: 0; padding: 14px 18px; background-color: var(--field); border: 1px solid var(--glass-border); border-radius: 12px; min-width: 0; }
+.grafico figcaption { font-weight: 600; margin-bottom: 10px; }
+.grafico canvas { max-height: 280px; }
+.saludo.ok { color: var(--ok); }
+.saludo.error { color: var(--error); }
+.acciones-form.nube { margin-top: 12px; }
+@media (max-width: 700px) { .graficos { grid-template-columns: 1fr; } }
